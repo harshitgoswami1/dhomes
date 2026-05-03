@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-cormorant);
+  --font-questrial: var(--font-questrial);
+  --font-fraunces: var(--font-fraunces);
+  --font-instrument-serif: var(--font-instrument-serif);
+
+  --color-cream: #f8f5f0;
+  --color-cream-dark: #ede8e0;
+  --color-charcoal: #1a1a1a;
+  --color-charcoal-light: #2d2d2d;
+  --color-gold: #c9a84c;
+  --color-gold-light: #dfc27a;
+  --color-gold-dark: #a8882a;
+  --color-muted: #6b6b6b;
+  --color-muted-light: #9a9a9a;
+  --color-border: #e5e0d8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #0d0d0d;
+  --foreground: #e8e4df;
+  --surface: #141414;
+  --surface-elevated: #1a1a1a;
+  --surface-overlay: #1f1f1f;
+  --border-dark: #2a2a2a;
+  --border-subtle: #222222;
+  --text-primary: #eae6e1;
+  --text-secondary: #a0a0a0;
+  --text-muted: #6b6b6b;
+}
+
+* {
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+/* Restore default cursor on touch devices */
+@media (pointer: coarse) {
+  * {
+    cursor: auto !important;
   }
+}
+
+html {
+  scroll-behavior: auto;
+  /* Lenis handles smooth scroll */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Custom scrollbar — dark */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a84c;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8882a;
+}
+
+/* Selection */
+::selection {
+  background: #c9a84c33;
+  color: #e8e4df;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-questrial {
+  font-family: var(--font-questrial), sans-serif;
+}
+
+.font-fraunces {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-instrument-serif {
+  font-family: var(--font-instrument-serif), Georgia, serif;
+}
+
+/* Ken Burns */
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate(-1.5%, -1%);
+  }
+}
+
+/* Diagonal light sweep */
+@keyframes lightsweep {
+  0%,
+  100% {
+    transform: translateX(-60%) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: translateX(60%) rotate(0deg);
+    opacity: 0.08;
+  }
+}
+
