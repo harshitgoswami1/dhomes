@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        /* ===== DIARCH REAL ESTATE — LUXURY DESIGN TOKENS (HSL) ===== */
+        /* Backgrounds */
+        --background: 218 65% 7%;        /* #060E1C Midnight Navy */
+        --surface: 215 55% 13%;          /* #0F1E33 Deep Navy (cards) */
+        --surface-2: 210 35% 17%;        /* #1C2B3A Charcoal card */
+        --nav: 221 58% 16%;              /* #112040 Navy Mid */
+
+        --foreground: 37 26% 88%;        /* #E8E2D8 Warm Off-White */
+        --muted-text: 216 15% 60%;       /* #8A96A8 Cool Silver */
+
+        /* Gold accent system */
+        --gold: 44 54% 54%;              /* #C9A84C Brand Gold */
+        --gold-hover: 50 86% 72%;        /* #F5E17A */
+        --gold-pressed: 40 49% 44%;      /* #A8843A */
+        --emerald: 155 61% 26%;          /* #1A6B4A Emerald */
+
+        /* shadcn semantic mapping (dark luxury base) */
+        --card: 215 55% 13%;
+        --card-foreground: 37 26% 88%;
+        --popover: 221 58% 16%;
+        --popover-foreground: 37 26% 88%;
+        --primary: 44 54% 54%;
+        --primary-foreground: 218 65% 7%;
+        --secondary: 210 35% 17%;
+        --secondary-foreground: 37 26% 88%;
+        --muted: 215 40% 18%;
+        --muted-foreground: 216 15% 60%;
+        --accent: 155 61% 26%;
+        --accent-foreground: 37 26% 90%;
+        --destructive: 0 62% 45%;
+        --destructive-foreground: 37 26% 92%;
+        --border: 215 30% 22%;
+        --input: 215 30% 22%;
+        --ring: 44 54% 54%;
+        --radius: 0.5rem;
+
+        /* Gradients */
+        --gradient-hero: linear-gradient(160deg, hsl(218 65% 7%) 0%, hsl(215 55% 11%) 55%, hsl(221 50% 9%) 100%);
+        --gradient-gold: linear-gradient(135deg, hsl(40 49% 44%), hsl(44 54% 54%) 45%, hsl(50 70% 64%));
+        --gradient-emerald: linear-gradient(150deg, hsl(215 55% 13%), hsl(155 50% 18%));
+        --gradient-card: linear-gradient(160deg, hsl(215 55% 14%), hsl(218 60% 9%));
+
+        /* Shadows */
+        --shadow-gold: 0 8px 30px hsl(44 54% 54% / 0.3);
+        --shadow-card: 0 18px 50px -20px hsl(218 70% 3% / 0.8);
+        --shadow-elev: 0 24px 70px -25px hsl(218 70% 2% / 0.85);
+
+        /* Motion */
+        --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-family: 'Inter', sans-serif;
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-color: hsl(var(--background));
+    }
+
+    h1, h2 {
+        font-family: 'Playfair Display', serif;
+    }
+
+    ::selection {
+        background: hsl(var(--gold) / 0.85);
+        color: hsl(var(--background));
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+    ::-webkit-scrollbar-thumb {
+        background: hsl(var(--surface-2));
+        border-radius: 8px;
+        border: 2px solid hsl(var(--background));
+    }
+    ::-webkit-scrollbar-thumb:hover { background: hsl(var(--gold-pressed)); }
+}
+
+@layer components {
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-serif-italic { font-family: 'Cormorant Garamond', serif; font-style: italic; }
+    .font-mont { font-family: 'Montserrat', sans-serif; }
+    .font-body { font-family: 'Inter', sans-serif; }
+
+    /* Section eyebrow label */
+    .eyebrow {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        font-size: 12px;
+        color: hsl(var(--gold));
+    }
+
+    /* H3 caps sub-heading */
+    .subhead {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 17px;
+        color: hsl(var(--foreground));
+    }
+
+    .text-gold { color: hsl(var(--gold)); }
+    .text-silver { color: hsl(var(--muted-text)); }
+    .text-cream { color: hsl(var(--foreground)); }
+    .bg-surface { background-color: hsl(var(--surface)); }
+    .bg-surface-2 { background-color: hsl(var(--surface-2)); }
+    .bg-nav { background-color: hsl(var(--nav)); }
+
+    .gold-gradient-text {
+        background: linear-gradient(120deg, hsl(40 49% 50%), hsl(50 80% 70%));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .container-lux {
+        width: 100%;
+        max-width: 1280px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .glass-nav {
+        background: hsl(221 58% 16% / 0.72);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid hsl(var(--gold) / 0.18);
+    }
+
+    .hairline {
+        height: 1px;
+        background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent);
+    }
+}
+
+@layer utilities {
+    .shadow-gold { box-shadow: var(--shadow-gold); }
+    .shadow-card { box-shadow: var(--shadow-card); }
+    .bg-gradient-hero { background: var(--gradient-hero); }
+    .bg-gradient-gold { background: var(--gradient-gold); }
+    .bg-gradient-emerald { background: var(--gradient-emerald); }
+    .bg-gradient-card { background: var(--gradient-card); }
+
+    /* Ambient gold shimmer for hero overlay */
+    @keyframes shimmer-drift {
+        0%   { transform: translate(0, 0) scale(1); opacity: 0.5; }
+        50%  { transform: translate(2%, -2%) scale(1.08); opacity: 0.8; }
+        100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+    }
+    .animate-shimmer { animation: shimmer-drift 12s var(--ease-lux) infinite; }
+
+    @keyframes float-particle {
+        0%   { transform: translateY(0) translateX(0); opacity: 0; }
+        10%  { opacity: 0.8; }
+        90%  { opacity: 0.6; }
+        100% { transform: translateY(-120px) translateX(20px); opacity: 0; }
+    }
+
+    @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to   { transform: rotate(360deg); }
+    }
+    .animate-spin-slow { animation: spin-slow 60s linear infinite; }
+
+    @keyframes pulse-orb {
+        0%, 100% { box-shadow: 0 0 0 0 hsl(44 54% 54% / 0.45); }
+        50%      { box-shadow: 0 0 0 16px hsl(44 54% 54% / 0); }
+    }
+    .animate-pulse-orb { animation: pulse-orb 2.6s var(--ease-lux) infinite; }
+}
