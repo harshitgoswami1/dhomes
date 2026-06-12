@@ -26,9 +26,9 @@ export const Navbar = () => {
   }, []);
 
   const links = [
+    { label: t.home, to: '/' },
     { label: t.projects, to: '/projects' },
     { label: t.about, to: '/about' },
-    { label: t.vastu, to: '/#vastu' },
     { label: t.contact, to: '/contact' },
   ];
 
