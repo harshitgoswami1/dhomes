@@ -34,34 +34,34 @@ export const Navbar = () => {
   return (
     <>
       {/* Top utility bar */}
-      <div className="hidden lg:block bg-navy-deep text-white/80 text-[12px]">
+      <div className="hidden lg:block bg-[hsl(217_65%_5%)] text-white/70 text-[12px]">
         <div className="container-page flex items-center justify-between py-2">
           <div className="flex items-center gap-6">
             <span className="tracking-wide">Government Contractor — Class-I CPWD Empanelled</span>
-            <span className="text-white/30">|</span>
+            <span className="text-white/25">|</span>
             <span className="tracking-wide">CIN: U45203BR2003PLC010742</span>
           </div>
           <div className="flex items-center gap-5">
             <a href="tel:+916122500000" className="flex items-center gap-2 hover:text-accent transition-colors">
               <Phone className="w-3 h-3" /> +91 612 250 0000
             </a>
-            <span className="text-white/30">|</span>
+            <span className="text-white/25">|</span>
             <a href="#tender" className="hover:text-accent transition-colors tracking-wide">Active Tenders</a>
-            <span className="text-white/30">|</span>
+            <span className="text-white/25">|</span>
             <a href="#career" className="hover:text-accent transition-colors tracking-wide">Careers</a>
           </div>
         </div>
       </div>
 
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
+        className={`sticky top-0 z-50 transition-all duration-300 bg-navy-deep text-white ${
           scrolled
-            ? 'bg-background/95 backdrop-blur-md border-b border-border shadow-soft'
-            : 'bg-background border-b border-transparent'
+            ? 'shadow-elegant border-b border-accent/20'
+            : 'border-b border-white/5'
         }`}
       >
         <div className="container-page flex items-center justify-between h-[72px]">
-          <Logo />
+          <Logo variant="dark" />
 
           <nav className="hidden lg:flex items-center gap-1">
             {NAV_LINKS.map((link) => (
@@ -72,8 +72,8 @@ export const Navbar = () => {
                 className={({ isActive }) =>
                   `relative px-3.5 py-2 text-[13.5px] font-medium tracking-tight transition-colors ${
                     isActive
-                      ? 'text-primary'
-                      : 'text-foreground/70 hover:text-primary'
+                      ? 'text-accent'
+                      : 'text-white/75 hover:text-white'
                   }`
                 }
               >
@@ -91,7 +91,7 @@ export const Navbar = () => {
 
           <div className="hidden lg:flex items-center gap-3">
             <Link to="/contact">
-              <Button variant="premium" size="sm" className="group">
+              <Button variant="gold" size="sm" className="group" data-testid="navbar-contact-cta">
                 Contact
                 <ArrowUpRight className="w-4 h-4 ml-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Button>
@@ -101,14 +101,14 @@ export const Navbar = () => {
           {/* Mobile */}
           <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
             <SheetTrigger asChild>
-              <button className="lg:hidden p-2 -mr-2 text-foreground" aria-label="Open menu">
+              <button className="lg:hidden p-2 -mr-2 text-white" aria-label="Open menu" data-testid="navbar-mobile-trigger">
                 <Menu className="w-6 h-6" />
               </button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[320px] p-0 bg-background border-l border-border">
-              <div className="flex items-center justify-between p-6 border-b border-border">
-                <Logo />
-                <button onClick={() => setMobileOpen(false)} className="p-2 -mr-2">
+            <SheetContent side="right" className="w-[320px] p-0 bg-navy-deep text-white border-l border-white/10">
+              <div className="flex items-center justify-between p-6 border-b border-white/10">
+                <Logo variant="dark" />
+                <button onClick={() => setMobileOpen(false)} className="p-2 -mr-2 text-white" aria-label="Close menu">
                   <X className="w-5 h-5" />
                 </button>
               </div>
@@ -119,8 +119,8 @@ export const Navbar = () => {
                     to={link.href}
                     end={link.href === '/'}
                     className={({ isActive }) =>
-                      `flex items-center justify-between px-4 py-3.5 border-b border-border/60 text-[15px] ${
-                        isActive ? 'text-primary font-semibold' : 'text-foreground/80'
+                      `flex items-center justify-between px-4 py-3.5 border-b border-white/10 text-[15px] ${
+                        isActive ? 'text-accent font-semibold' : 'text-white/85 hover:text-white'
                       }`
                     }
                   >
@@ -129,7 +129,7 @@ export const Navbar = () => {
                   </NavLink>
                 ))}
                 <Link to="/contact" className="mt-6">
-                  <Button variant="premium" className="w-full">
+                  <Button variant="gold" className="w-full">
                     Contact Us
                   </Button>
                 </Link>
@@ -137,7 +137,7 @@ export const Navbar = () => {
             </SheetContent>
           </Sheet>
         </div>
-        <div className="h-[1px] bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
+        <div className="h-[1px] bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
       </header>
     </>
   );

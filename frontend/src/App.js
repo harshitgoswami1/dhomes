@@ -10,6 +10,7 @@ import { MobileBottomBar } from '@/components/layout/MobileBottomBar';
 
 import Home from '@/pages/Home';
 import Projects from '@/pages/Projects';
+import ProjectDetail from '@/pages/ProjectDetail';
 import Capabilities from '@/pages/Capabilities';
 import Partnerships from '@/pages/Partnerships';
 import Certifications from '@/pages/Certifications';
@@ -35,6 +36,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/capabilities" element={<Capabilities />} />
             <Route path="/partnerships" element={<Partnerships />} />
             <Route path="/certifications" element={<Certifications />} />

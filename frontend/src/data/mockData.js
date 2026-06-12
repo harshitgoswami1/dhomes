@@ -68,6 +68,7 @@ export const SERVICES = [
 export const FEATURED_PROJECTS = [
     {
         id: 'p1',
+        slug: 'patna-gaya-six-lane-expressway',
         title: 'Patna–Gaya Six-Lane Expressway',
         type: 'Roads & Highways',
         location: 'Bihar',
@@ -76,10 +77,31 @@ export const FEATURED_PROJECTS = [
         category: 'roads',
         client: 'Ministry of Road Transport & Highways',
         scope: 'Greenfield 168 km six-lane access-controlled expressway with 14 major bridges.',
-        image: 'https://images.unsplash.com/photo-1571363604084-c652ecf0a106?auto=format&fit=crop&w=1400&q=80'
+        image: 'https://images.unsplash.com/photo-1571363604084-c652ecf0a106?auto=format&fit=crop&w=1400&q=80',
+        status: 'Under Execution',
+        duration: '36 months',
+        startDate: 'March 2023',
+        completionDate: 'February 2026',
+        deliveryModel: 'EPC (Design–Build)',
+        teamSize: '320 engineers · 2,400 workforce',
+        highlights: [
+            'Access-controlled greenfield alignment across 5 districts',
+            '14 major bridges including 4 river crossings',
+            'Three interchanges and twelve vehicular underpasses',
+            'Designed to IRC:SP:99 / IRC:73 specifications',
+            'Smart traffic management with ATMS integration'
+        ],
+        scopeDetailed: 'A 168 km six-lane access-controlled greenfield expressway connecting Patna to Gaya, executed under the MoRTH Bharatmala programme. The contract covers complete design and build — earthwork, pavement, structures, drainage, signage, lighting and an Advanced Traffic Management System (ATMS).',
+        compliance: ['ISO 9001:2015', 'ISO 14001:2015', 'ISO 45001:2018', 'MoRTH specifications', 'IRC codes'],
+        gallery: [
+            'https://images.unsplash.com/photo-1571363604084-c652ecf0a106?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1530855889744-89d44dd4f9b6?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1545974915-94c33fc06fbc?auto=format&fit=crop&w=1600&q=80'
+        ]
     },
     {
         id: 'p2',
+        slug: 'district-administrative-complex-muzaffarpur',
         title: 'District Administrative Complex',
         type: 'Government Buildings',
         location: 'Muzaffarpur',
@@ -88,10 +110,31 @@ export const FEATURED_PROJECTS = [
         category: 'buildings',
         client: 'Government of Bihar — Building Construction Dept.',
         scope: 'Integrated 9-block administrative complex with GRIHA-4 sustainable design.',
-        image: 'https://images.pexels.com/photos/34690264/pexels-photo-34690264.jpeg?auto=compress&cs=tinysrgb&w=1400'
+        image: 'https://images.pexels.com/photos/34690264/pexels-photo-34690264.jpeg?auto=compress&cs=tinysrgb&w=1400',
+        status: 'Delivered',
+        duration: '24 months',
+        startDate: 'August 2021',
+        completionDate: 'July 2023',
+        deliveryModel: 'EPC (Design–Build)',
+        teamSize: '140 engineers · 1,100 workforce',
+        highlights: [
+            '9 integrated administrative blocks on 18 acres',
+            'GRIHA-4 sustainable rating with rooftop solar',
+            'Rainwater harvesting and grey-water recycling',
+            'Public-friendly common atrium and citizen services hall',
+            'Universal accessibility across all blocks'
+        ],
+        scopeDetailed: 'Integrated nine-block district administrative complex on 18 acres in Muzaffarpur, designed for the Bihar Building Construction Department under CPWD-aligned specifications. The complex consolidates 26 district-level offices, a citizen services hall, district court annexe and an integrated parking facility.',
+        compliance: ['ISO 9001:2015', 'ISO 14001:2015', 'GRIHA-4', 'CPWD specifications', 'NBC 2016'],
+        gallery: [
+            'https://images.pexels.com/photos/34690264/pexels-photo-34690264.jpeg?auto=compress&cs=tinysrgb&w=1600',
+            'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1577415124269-fc1140a69e91?auto=format&fit=crop&w=1600&q=80'
+        ]
     },
     {
         id: 'p3',
+        slug: 'kosi-cable-stayed-bridge',
         title: 'Kosi River Cable-Stayed Bridge',
         type: 'Bridges & Structures',
         location: 'Supaul',
@@ -100,10 +143,31 @@ export const FEATURED_PROJECTS = [
         category: 'roads',
         client: 'Bihar State Road Development Corporation',
         scope: '2.4 km cable-stayed bridge across Kosi, designed for 100-year flood return.',
-        image: 'https://images.unsplash.com/photo-1529926691761-20fb82067c71?auto=format&fit=crop&w=1400&q=80'
+        image: 'https://images.unsplash.com/photo-1529926691761-20fb82067c71?auto=format&fit=crop&w=1400&q=80',
+        status: 'Under Execution',
+        duration: '42 months',
+        startDate: 'January 2022',
+        completionDate: 'June 2025',
+        deliveryModel: 'EPC (Design–Build)',
+        teamSize: '180 engineers · 1,400 workforce',
+        highlights: [
+            '2.4 km cable-stayed structure with 240 m main span',
+            'Designed for 100-year flood return period',
+            'Off-monsoon foundation works completed ahead of schedule',
+            'Twin pylon erection across both river banks',
+            'Phase-wise deck launching with form travellers'
+        ],
+        scopeDetailed: 'A 2.4 km cable-stayed bridge across the Kosi river at Supaul, designed for the Bihar State Road Development Corporation. Includes a 240 m main span, twin H-form pylons, and access viaducts on both banks. Executed under stringent monsoon-window constraints with off-season foundation works.',
+        compliance: ['ISO 9001:2015', 'ISO 45001:2018', 'IRC:6 / IRC:112', 'MoRTH bridge specifications', 'NABL site lab'],
+        gallery: [
+            'https://images.unsplash.com/photo-1529926691761-20fb82067c71?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1473042904451-00171c69419d?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=1600&q=80'
+        ]
     },
     {
         id: 'p4',
+        slug: 'bhagalpur-industrial-cluster-phase-2',
         title: 'Bhagalpur Industrial Cluster — Phase II',
         type: 'Industrial Construction',
         location: 'Bhagalpur',
@@ -112,10 +176,31 @@ export const FEATURED_PROJECTS = [
         category: 'industrial',
         client: 'BIADA',
         scope: 'Plug-and-play industrial park with 312 plots, internal roads and utilities.',
-        image: 'https://images.pexels.com/photos/5504388/pexels-photo-5504388.jpeg?auto=compress&cs=tinysrgb&w=1400'
+        image: 'https://images.pexels.com/photos/5504388/pexels-photo-5504388.jpeg?auto=compress&cs=tinysrgb&w=1400',
+        status: 'Delivered',
+        duration: '30 months',
+        startDate: 'April 2021',
+        completionDate: 'October 2023',
+        deliveryModel: 'EPC + O&M',
+        teamSize: '110 engineers · 950 workforce',
+        highlights: [
+            '312 industrial plots ready for plug-and-play occupancy',
+            '38 km of internal roads and utility corridors',
+            '110 MLD water-supply and STP infrastructure',
+            'Common Effluent Treatment Plant (CETP)',
+            'Solar-powered street lighting throughout the park'
+        ],
+        scopeDetailed: 'Phase-II development of the Bhagalpur Industrial Cluster spanning 720 acres for BIADA. Includes 312 industrial plots, internal road network, water supply and sewerage systems, a CETP, fire-safety infrastructure and shared administrative facilities.',
+        compliance: ['ISO 9001:2015', 'ISO 14001:2015', 'CPCB norms', 'BIS standards', 'Factory Act compliance'],
+        gallery: [
+            'https://images.pexels.com/photos/5504388/pexels-photo-5504388.jpeg?auto=compress&cs=tinysrgb&w=1600',
+            'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1581094271901-8022df4466f9?auto=format&fit=crop&w=1600&q=80'
+        ]
     },
     {
         id: 'p5',
+        slug: 'eastern-kosi-canal-modernisation',
         title: 'Eastern Kosi Canal Modernisation',
         type: 'Water Infrastructure',
         location: 'Saharsa–Madhepura',
@@ -124,10 +209,31 @@ export const FEATURED_PROJECTS = [
         category: 'water',
         client: 'Water Resources Department, Govt. of Bihar',
         scope: 'Canal lining, command-area drainage and SCADA-controlled regulation works.',
-        image: 'https://images.unsplash.com/photo-1705747894609-6a7d17a8cfb7?auto=format&fit=crop&w=1400&q=80'
+        image: 'https://images.unsplash.com/photo-1705747894609-6a7d17a8cfb7?auto=format&fit=crop&w=1400&q=80',
+        status: 'Delivered',
+        duration: '28 months',
+        startDate: 'November 2019',
+        completionDate: 'March 2022',
+        deliveryModel: 'EPC (Design–Build)',
+        teamSize: '90 engineers · 780 workforce',
+        highlights: [
+            '124 km of canal lining with command-area drainage',
+            'SCADA-controlled regulation across 18 head works',
+            'Modernised 48 distributary outlets and 6 escape regulators',
+            'Coverage of 86,000 hectares of irrigated command',
+            'Sub-soil drainage to reduce waterlogging'
+        ],
+        scopeDetailed: 'Modernisation of the Eastern Kosi Main Canal system spanning 124 km across Saharsa and Madhepura districts. Scope includes concrete lining, regulation gates, SCADA-controlled flow management, distributary works and command-area drainage to lift irrigation coverage and water-use efficiency.',
+        compliance: ['ISO 9001:2015', 'IS 9451 / IS 4515', 'CWC guidelines', 'NABL water testing'],
+        gallery: [
+            'https://images.unsplash.com/photo-1705747894609-6a7d17a8cfb7?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1559825481-12a05cc00344?auto=format&fit=crop&w=1600&q=80'
+        ]
     },
     {
         id: 'p6',
+        slug: 'patna-iccc-smart-city',
         title: 'Patna Smart City — Integrated Command Centre',
         type: 'Smart City',
         location: 'Patna',
@@ -136,10 +242,31 @@ export const FEATURED_PROJECTS = [
         category: 'public',
         client: 'Patna Smart City Ltd.',
         scope: 'Integrated Command & Control Centre with 920+ city surveillance nodes.',
-        image: 'https://images.pexels.com/photos/7104647/pexels-photo-7104647.jpeg?auto=compress&cs=tinysrgb&w=1400'
+        image: 'https://images.pexels.com/photos/7104647/pexels-photo-7104647.jpeg?auto=compress&cs=tinysrgb&w=1400',
+        status: 'Delivered',
+        duration: '22 months',
+        startDate: 'February 2021',
+        completionDate: 'December 2022',
+        deliveryModel: 'EPC + 5-year O&M',
+        teamSize: '60 engineers · 220 workforce',
+        highlights: [
+            'Integrated Command & Control Centre with 24×7 NOC',
+            '920 city-wide surveillance & ANPR nodes',
+            'Adaptive traffic signal control at 84 junctions',
+            'Citizen-app integration with grievance dashboard',
+            'AI-enabled incident detection and dispatch'
+        ],
+        scopeDetailed: 'Design, build and commissioning of the Patna Smart City Integrated Command and Control Centre (ICCC) under the Smart Cities Mission. Includes a primary NOC with redundancy, deployment of 920 surveillance and ANPR nodes, adaptive traffic signal infrastructure, and integration with city emergency services.',
+        compliance: ['ISO 9001:2015', 'ISO 27001 ISMS', 'MeitY guidelines', 'CERT-In compliant', 'STQC accreditation'],
+        gallery: [
+            'https://images.pexels.com/photos/7104647/pexels-photo-7104647.jpeg?auto=compress&cs=tinysrgb&w=1600',
+            'https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80'
+        ]
     },
     {
         id: 'p7',
+        slug: 'darbhanga-multi-specialty-hospital',
         title: 'Multi-Specialty District Hospital',
         type: 'Public Facilities',
         location: 'Darbhanga',
@@ -148,10 +275,31 @@ export const FEATURED_PROJECTS = [
         category: 'buildings',
         client: 'Bihar Medical Services & Infra. Corp.',
         scope: '500-bed multi-specialty hospital with modular OTs and ICU clusters.',
-        image: 'https://images.unsplash.com/photo-1622115469132-124ec9f88fca?auto=format&fit=crop&w=1400&q=80'
+        image: 'https://images.unsplash.com/photo-1622115469132-124ec9f88fca?auto=format&fit=crop&w=1400&q=80',
+        status: 'Under Execution',
+        duration: '32 months',
+        startDate: 'May 2022',
+        completionDate: 'December 2024',
+        deliveryModel: 'EPC (Design–Build)',
+        teamSize: '130 engineers · 980 workforce',
+        highlights: [
+            '500-bed multi-specialty district hospital',
+            '8 modular operation theatres with HVAC class-100',
+            'Dedicated ICU, NICU and PICU clusters',
+            'NABH-ready infrastructure with central medical gas',
+            'On-site diagnostic block including CT, MRI bays'
+        ],
+        scopeDetailed: 'A 500-bed multi-specialty district hospital in Darbhanga for the Bihar Medical Services & Infrastructure Corporation. Includes modular operation theatres, dedicated critical-care clusters, an outpatient block, an emergency block, on-site diagnostics, central medical gas distribution and a NABH-ready ward configuration.',
+        compliance: ['ISO 9001:2015', 'NABH-ready design', 'NBC 2016', 'BMWM Rules 2016', 'IS HVAC standards'],
+        gallery: [
+            'https://images.unsplash.com/photo-1622115469132-124ec9f88fca?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1538108149393-fbbd81895907?auto=format&fit=crop&w=1600&q=80'
+        ]
     },
     {
         id: 'p8',
+        slug: 'champaran-rural-water-supply',
         title: 'Rural Water Supply — Champaran',
         type: 'Water Infrastructure',
         location: 'East & West Champaran',
@@ -160,7 +308,27 @@ export const FEATURED_PROJECTS = [
         category: 'water',
         client: 'Public Health Engineering Dept.',
         scope: 'Piped water supply to 184 villages under Jal Jeevan Mission.',
-        image: 'https://images.unsplash.com/photo-1529792083865-d23889753466?auto=format&fit=crop&w=1400&q=80'
+        image: 'https://images.unsplash.com/photo-1529792083865-d23889753466?auto=format&fit=crop&w=1400&q=80',
+        status: 'Delivered',
+        duration: '26 months',
+        startDate: 'January 2020',
+        completionDate: 'March 2022',
+        deliveryModel: 'EPC + 5-year O&M',
+        teamSize: '70 engineers · 640 workforce',
+        highlights: [
+            'Piped water supply to 184 villages',
+            '1,86,000 functional household tap connections (FHTCs)',
+            '12 overhead service reservoirs and 32 boreholes',
+            'Solar-hybrid pumping at 28 stations',
+            'IoT-based residual chlorine and flow monitoring'
+        ],
+        scopeDetailed: 'Multi-village rural water-supply scheme under Jal Jeevan Mission for East and West Champaran. Provides Functional Household Tap Connections (FHTCs) to 184 villages with solar-hybrid pumping, IoT-based real-time monitoring of residual chlorine and flow, and a 5-year operations and maintenance window.',
+        compliance: ['ISO 9001:2015', 'BIS 10500 (drinking water)', 'JJM technical specifications', 'NABL water testing'],
+        gallery: [
+            'https://images.unsplash.com/photo-1529792083865-d23889753466?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1495556650867-99590cea3657?auto=format&fit=crop&w=1600&q=80'
+        ]
     },
 ];
 

@@ -36,12 +36,13 @@ Build a world-class, enterprise-grade Government Contracts & Infrastructure webs
 
 ## What's Been Implemented — 2026-02-12
 - ✅ Design system (tokens, fonts, shadows, gradients, eyebrow/heading utilities)
-- ✅ Layout: `Navbar`, `Footer`, `WhatsAppFAB` (z-[60], bottom-24 lg:bottom-6), `MobileBottomBar`
+- ✅ Layout: `Navbar` (navy-deep blue theme with gold accents), `Footer`, `WhatsAppFAB` (z-[60], bottom-24 lg:bottom-6), `MobileBottomBar`
 - ✅ Common: `Logo`, `Counter`, `SectionHeading`, `FadeUp`, `PageHeader` (with breadcrumbs)
-- ✅ Mock data: KPI_STATS, SERVICES (8), FEATURED_PROJECTS (8), PROCESS_STEPS (6), CERTIFICATIONS (8), TESTIMONIALS (3), BIHAR_DIVISIONS (10), NEWS_ITEMS (6), LEADERSHIP (4), FAQS (6), CORE_VALUES (5)
+- ✅ Mock data: KPI_STATS, SERVICES (8), FEATURED_PROJECTS (8 with `slug` + detailed metadata, gallery, highlights, compliance), PROCESS_STEPS (6), CERTIFICATIONS (8), TESTIMONIALS (3), BIHAR_DIVISIONS (10), NEWS_ITEMS (6), LEADERSHIP (4), FAQS (6), CORE_VALUES (5)
 - ✅ Home page: 9 sections wired together
 - ✅ All 7 secondary pages built: Projects, Capabilities, Partnerships, Certifications, About, News, Contact
-- ✅ App.js: BrowserRouter, ScrollToTop, all 8 routes + 404 fallback to Home, Toaster
+- ✅ **Project detail pages at `/projects/:slug`** with hero, metadata bar, image gallery (thumbnail switcher), highlights list, scope, compliance stack, related-projects, prev/next navigation. Project cards now link instead of opening modal.
+- ✅ App.js: BrowserRouter, ScrollToTop, all 9 routes (8 pages + `/projects/:slug`) + 404 fallback to Home, Toaster
 - ✅ data-testids on every interactive element and page container
 - ✅ Frontend testing agent: 100% pass on functional flows, 0 console errors, responsive verified
 
@@ -70,7 +71,6 @@ Build a world-class, enterprise-grade Government Contracts & Infrastructure webs
 ## Backlog / Roadmap
 **P1 (next session, if requested):**
 - Wire Contact + Partnership forms to a real FastAPI backend (store in MongoDB, send notification email via Resend/SendGrid)
-- Project detail pages with deep-linked URLs (`/projects/:slug`) instead of just modal
 - Sticky mega-menu with capability previews
 - Active Tenders public page (currently #tender anchor only)
 - Careers page (currently linking to /contact)

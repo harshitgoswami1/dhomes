@@ -84,50 +84,52 @@ export const ProjectCard = ({ project, index = 0 }) => (
     transition={{ duration: 0.6, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
     className="group bg-card border border-border flex flex-col overflow-hidden transition-all duration-300 hover:shadow-elegant hover:border-primary/30"
   >
-    <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-      <img
-        src={project.image}
-        alt={project.title}
-        loading="lazy"
-        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-      />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/10 to-transparent" />
-      <div className="absolute top-4 left-4">
-        <span className="inline-block px-3 py-1.5 bg-white/95 text-primary text-[10.5px] font-semibold tracking-[0.14em] uppercase">
-          {project.type}
-        </span>
-      </div>
-      <div className="absolute bottom-4 right-4 w-9 h-9 bg-accent text-accent-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
-        <ArrowUpRight className="w-4 h-4" />
-      </div>
-    </div>
-    <div className="p-6 flex flex-col flex-1">
-      <h3 className="text-[18px] font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
-        {project.title}
-      </h3>
-      <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground line-clamp-2">
-        {project.scope}
-      </p>
-      <div className="mt-6 pt-5 border-t border-border grid grid-cols-3 gap-3 mt-auto">
-        <div>
-          <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-            <MapPin className="w-3 h-3" /> Location
-          </div>
-          <div className="text-[12.5px] font-medium text-foreground mt-1.5">{project.location}</div>
+    <Link to={`/projects/${project.slug}`} className="contents">
+      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+        <img
+          src={project.image}
+          alt={project.title}
+          loading="lazy"
+          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/10 to-transparent" />
+        <div className="absolute top-4 left-4">
+          <span className="inline-block px-3 py-1.5 bg-white/95 text-primary text-[10.5px] font-semibold tracking-[0.14em] uppercase">
+            {project.type}
+          </span>
         </div>
-        <div>
-          <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-            <Calendar className="w-3 h-3" /> Year
-          </div>
-          <div className="text-[12.5px] font-medium text-foreground mt-1.5">{project.year}</div>
-        </div>
-        <div>
-          <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-            <Wallet className="w-3 h-3" /> Value
-          </div>
-          <div className="text-[12.5px] font-semibold text-primary mt-1.5">{project.budget}</div>
+        <div className="absolute bottom-4 right-4 w-9 h-9 bg-accent text-accent-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
+          <ArrowUpRight className="w-4 h-4" />
         </div>
       </div>
-    </div>
+      <div className="p-6 flex flex-col flex-1">
+        <h3 className="text-[18px] font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
+          {project.title}
+        </h3>
+        <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground line-clamp-2">
+          {project.scope}
+        </p>
+        <div className="mt-6 pt-5 border-t border-border grid grid-cols-3 gap-3 mt-auto">
+          <div>
+            <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+              <MapPin className="w-3 h-3" /> Location
+            </div>
+            <div className="text-[12.5px] font-medium text-foreground mt-1.5">{project.location}</div>
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+              <Calendar className="w-3 h-3" /> Year
+            </div>
+            <div className="text-[12.5px] font-medium text-foreground mt-1.5">{project.year}</div>
+          </div>
+          <div>
+            <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+              <Wallet className="w-3 h-3" /> Value
+            </div>
+            <div className="text-[12.5px] font-semibold text-primary mt-1.5">{project.budget}</div>
+          </div>
+        </div>
+      </div>
+    </Link>
   </motion.article>
 );

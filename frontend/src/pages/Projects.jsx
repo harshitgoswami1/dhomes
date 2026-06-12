@@ -1,10 +1,9 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, MapPin, Calendar, Wallet, ArrowUpRight, X, Building2, Users, FileText } from 'lucide-react';
+import { Search, MapPin, Calendar, Wallet, ArrowUpRight } from 'lucide-react';
 import { PageHeader } from '../components/common/PageHeader';
-import { FadeUp } from '../components/common/FadeUp';
 import { FEATURED_PROJECTS } from '../data/mockData';
-import { Button } from '../components/ui/button';
 
 const CATEGORIES = [
   { id: 'all', label: 'All' },
@@ -21,7 +20,6 @@ export default function Projects() {
   const [cat, setCat] = useState('all');
   const [year, setYear] = useState('all');
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState(null);
 
   const filtered = useMemo(() => {
     return FEATURED_PROJECTS.filter((p) => {
@@ -132,10 +130,7 @@ export default function Projects() {
               <p className="text-[14px] text-muted-foreground">No projects match your filters.</p>
             </div>
           ) : (
-            <motion.div
-              layout
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
+            <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <AnimatePresence>
                 {filtered.map((p, i) => (
                   <motion.article
@@ -145,55 +140,56 @@ export default function Projects() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.5, delay: i * 0.04 }}
-                    onClick={() => setSelected(p)}
-                    className="group bg-card border border-border flex flex-col overflow-hidden cursor-pointer transition-all duration-300 hover:shadow-elegant hover:border-primary/30"
+                    className="group bg-card border border-border flex flex-col overflow-hidden transition-all duration-300 hover:shadow-elegant hover:border-primary/30"
                     data-testid={`project-card-${p.id}`}
                   >
-                    <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-                      <img
-                        src={p.image}
-                        alt={p.title}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/10 to-transparent" />
-                      <div className="absolute top-4 left-4">
-                        <span className="inline-block px-3 py-1.5 bg-white/95 text-primary text-[10.5px] font-semibold tracking-[0.14em] uppercase">
-                          {p.type}
-                        </span>
-                      </div>
-                      <div className="absolute bottom-4 right-4 w-9 h-9 bg-accent text-accent-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </div>
-                    </div>
-                    <div className="p-6 flex flex-col flex-1">
-                      <h3 className="text-[17px] font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
-                        {p.title}
-                      </h3>
-                      <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground line-clamp-2">
-                        {p.scope}
-                      </p>
-                      <div className="mt-6 pt-5 border-t border-border grid grid-cols-3 gap-3">
-                        <div>
-                          <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-                            <MapPin className="w-3 h-3" /> Location
-                          </div>
-                          <div className="text-[12.5px] font-medium text-foreground mt-1.5">{p.location}</div>
+                    <Link to={`/projects/${p.slug}`} className="contents">
+                      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+                        <img
+                          src={p.image}
+                          alt={p.title}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-navy-deep/10 to-transparent" />
+                        <div className="absolute top-4 left-4">
+                          <span className="inline-block px-3 py-1.5 bg-white/95 text-primary text-[10.5px] font-semibold tracking-[0.14em] uppercase">
+                            {p.type}
+                          </span>
                         </div>
-                        <div>
-                          <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-                            <Calendar className="w-3 h-3" /> Year
-                          </div>
-                          <div className="text-[12.5px] font-medium text-foreground mt-1.5">{p.year}</div>
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
-                            <Wallet className="w-3 h-3" /> Value
-                          </div>
-                          <div className="text-[12.5px] font-semibold text-primary mt-1.5">{p.budget}</div>
+                        <div className="absolute bottom-4 right-4 w-9 h-9 bg-accent text-accent-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all translate-y-2 group-hover:translate-y-0">
+                          <ArrowUpRight className="w-4 h-4" />
                         </div>
                       </div>
-                    </div>
+                      <div className="p-6 flex flex-col flex-1">
+                        <h3 className="text-[17px] font-semibold leading-snug tracking-tight text-foreground group-hover:text-primary transition-colors">
+                          {p.title}
+                        </h3>
+                        <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground line-clamp-2">
+                          {p.scope}
+                        </p>
+                        <div className="mt-6 pt-5 border-t border-border grid grid-cols-3 gap-3">
+                          <div>
+                            <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                              <MapPin className="w-3 h-3" /> Location
+                            </div>
+                            <div className="text-[12.5px] font-medium text-foreground mt-1.5">{p.location}</div>
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                              <Calendar className="w-3 h-3" /> Year
+                            </div>
+                            <div className="text-[12.5px] font-medium text-foreground mt-1.5">{p.year}</div>
+                          </div>
+                          <div>
+                            <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                              <Wallet className="w-3 h-3" /> Value
+                            </div>
+                            <div className="text-[12.5px] font-semibold text-primary mt-1.5">{p.budget}</div>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
                   </motion.article>
                 ))}
               </AnimatePresence>
@@ -201,96 +197,6 @@ export default function Projects() {
           )}
         </div>
       </section>
-
-      {/* Modal */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 bg-navy-deep/80 backdrop-blur-sm flex items-end lg:items-center justify-center p-0 lg:p-6 overflow-y-auto"
-            onClick={() => setSelected(null)}
-          >
-            <motion.div
-              initial={{ y: 60, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 40, opacity: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="relative w-full max-w-4xl bg-card border border-border max-h-[92vh] overflow-y-auto"
-              onClick={(e) => e.stopPropagation()}
-              data-testid="project-modal"
-            >
-              <button
-                onClick={() => setSelected(null)}
-                className="absolute top-4 right-4 z-10 w-10 h-10 bg-white/90 backdrop-blur-sm border border-border hover:bg-primary hover:text-primary-foreground transition-colors flex items-center justify-center"
-                aria-label="Close"
-                data-testid="project-modal-close"
-              >
-                <X className="w-4 h-4" />
-              </button>
-              <div className="relative aspect-[21/9] overflow-hidden bg-muted">
-                <img src={selected.image} alt={selected.title} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/30 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-10">
-                  <span className="inline-block px-3 py-1.5 bg-accent text-accent-foreground text-[10.5px] font-semibold tracking-[0.14em] uppercase">
-                    {selected.type}
-                  </span>
-                  <h2 className="mt-4 text-2xl lg:text-4xl font-semibold tracking-tight text-white text-balance">
-                    {selected.title}
-                  </h2>
-                </div>
-              </div>
-              <div className="p-8 lg:p-10">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pb-8 border-b border-border">
-                  {[
-                    [<MapPin key="l" className="w-4 h-4" />, 'Location', selected.location],
-                    [<Calendar key="y" className="w-4 h-4" />, 'Year', selected.year],
-                    [<Wallet key="v" className="w-4 h-4" />, 'Contract value', selected.budget],
-                    [<Users key="c" className="w-4 h-4" />, 'Client', selected.client],
-                  ].map(([icon, label, value], i) => (
-                    <div key={i}>
-                      <div className="flex items-center gap-1.5 text-[10.5px] uppercase tracking-[0.14em] text-accent font-semibold">
-                        {icon} {label}
-                      </div>
-                      <div className="mt-2 text-[14px] font-medium text-foreground">{value}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-8">
-                  <h3 className="text-[11px] font-semibold tracking-[0.14em] uppercase text-muted-foreground">
-                    Project Scope
-                  </h3>
-                  <p className="mt-4 text-[15px] leading-relaxed text-foreground/85">{selected.scope}</p>
-                </div>
-                <div className="mt-8 pt-8 border-t border-border grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {[
-                    [<Building2 key="d" className="w-4 h-4 text-accent" />, 'Delivery Model', 'EPC (Design–Build)'],
-                    [<FileText key="c" className="w-4 h-4 text-accent" />, 'Compliance', 'ISO 9001 / 14001 / 45001'],
-                    [<Users key="t" className="w-4 h-4 text-accent" />, 'Site Team', '120+ engineers & workforce'],
-                  ].map(([icon, label, value], i) => (
-                    <div key={i} className="bg-secondary/40 border border-border p-5">
-                      <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                        {icon} {label}
-                      </div>
-                      <div className="mt-2 text-[14px] font-semibold text-foreground">{value}</div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-10 flex flex-col sm:flex-row gap-3">
-                  <Button variant="premium" size="lg" data-testid="project-modal-cta-partnership">
-                    Discuss a similar engagement
-                  </Button>
-                  <Button variant="outline" size="lg" onClick={() => setSelected(null)} data-testid="project-modal-close-btn">
-                    Back to portfolio
-                  </Button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </main>
   );
 }
