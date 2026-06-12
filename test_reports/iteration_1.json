@@ -1,0 +1,32 @@
+{
+  "summary": "Completed frontend-only testing of Diarch Group Government Contracts site. All 8 routes load with correct page-* test-ids and 0 console errors. Projects modal opens on card click, displays all required fields (Location/Year/Value/Client/Scope + 3 metadata cards), and closes via X, bottom-CTA, and backdrop. Contact and Partnership forms successfully submit, show sonner success toast, and clear inputs. FAQ buttons faq-0..5 all present. News search + 5 category filters work. Mobile at 390px renders hamburger + bottom bar with no horizontal overflow. WhatsApp FAB opens a contact popover (WhatsApp/Call/Email).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "WhatsAppFAB", "issue": "Emergent preview badge (#emergent-badge) overlaps the fixed bottom-right WhatsApp FAB and intercepts native pointer events in the preview environment, blocking real-user clicks at that screen position. Works only via JS dispatch. Consider raising FAB above badge (higher z-index or shift to bottom-24 right-4) or move it to bottom-left at preview-only.", "selector": "button[aria-label=\"Contact us\"]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Global (mobile)", "issues": ["Emergent badge sits on top of the Mobile Bottom Bar's right-most link ('Projects' partially obscured at 390px)"]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Add missing data-testid attributes that were referenced in the testing brief but absent in code: projects-filter-all|roads|buildings|water|industrial|public, news-filter-all|tender-win|project-update|recognition|industry-insight, whatsapp-fab (or similar), mobile-bottom-bar links. Filters/buttons exist and work — only the testid hooks are missing, making automated tests fragile.",
+    "Increase z-index of WhatsAppFAB (or shift its position) so it is not intercepted by the Emergent preview badge in the bottom-right corner."
+  ],
+  "critical_code_review_comments": [
+    "Projects.jsx: backdrop close + content stopPropagation pattern is correct; works as expected.",
+    "Contact/Partnership forms use native <select> for subject (good — works without shadcn z-index issues).",
+    "All pages use page-* data-testid containers consistently — excellent for testability.",
+    "No console errors detected during navigation, form submits, or modal interactions across all 8 routes."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "100% (all functional flows pass)"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "N/A",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "All routes verified at REACT_APP_BACKEND_URL=https://gov-contracts-hub-1.preview.emergentagent.com. Project modal open requires clicking <article> within [data-testid='page-projects']. Subject fields are native <select> on both Contact and Partnership forms. WhatsApp FAB has aria-label='Contact us' (no data-testid); preview badge overlay intercepts its click — use JS click() for automated tests in this preview env.",
+  "rca of the issue": "No blocking bugs found. WhatsApp FAB click interception is a known Emergent-preview overlay artifact, not a production bug. Missing data-testids on filter buttons are a testability gap rather than a functional defect."
+}
