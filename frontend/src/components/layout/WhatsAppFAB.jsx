@@ -5,9 +5,9 @@ export const WhatsAppFAB = () => {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed bottom-6 right-6 z-40">
+    <div className="fixed bottom-24 right-6 lg:bottom-6 z-[60]" data-testid="whatsapp-fab-wrapper">
       {open && (
-        <div className="mb-4 w-[300px] bg-card border border-border shadow-premium animate-fade-up">
+        <div className="mb-4 w-[300px] bg-card border border-border shadow-premium animate-fade-up" data-testid="whatsapp-fab-popover">
           <div className="bg-primary text-primary-foreground px-5 py-4 flex items-center justify-between">
             <div>
               <p className="font-semibold text-[14px]">Diarch Group</p>
@@ -57,6 +57,7 @@ export const WhatsAppFAB = () => {
         onClick={() => setOpen((s) => !s)}
         className="group w-14 h-14 bg-primary text-primary-foreground flex items-center justify-center shadow-elegant hover:shadow-xl hover:bg-primary-hover transition-all relative"
         aria-label="Contact us"
+        data-testid="whatsapp-fab"
       >
         <span className="absolute -top-1 -right-1 w-3 h-3 bg-accent" />
         {open ? <X className="w-5 h-5" /> : <MessageCircle className="w-5 h-5" />}
