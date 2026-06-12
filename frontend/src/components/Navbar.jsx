@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Languages } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useLanguage } from '@/lib/language';
 import { copy } from '@/data/content';
 
 const Diamond = () => (
@@ -15,8 +14,7 @@ const Diamond = () => (
 export const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const { lang, toggle } = useLanguage();
-  const t = copy[lang].nav;
+  const t = copy.en.nav;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -62,14 +60,6 @@ export const Navbar = () => {
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
-          <button
-            onClick={toggle}
-            className="flex items-center gap-1.5 rounded-md border border-gold/30 px-3 py-2 font-mont text-xs uppercase tracking-wider text-gold hover:bg-gold/10 transition-colors"
-            aria-label="Toggle language"
-          >
-            <Languages strokeWidth={1.5} className="h-4 w-4" />
-            {lang === 'en' ? 'हिंदी' : 'ENG'}
-          </button>
           <Button asChild variant="gold" size="default">
             <Link to="/contact">{t.book}</Link>
           </Button>
@@ -105,13 +95,6 @@ export const Navbar = () => {
                 </Link>
               ))}
               <div className="flex items-center gap-3 pt-4">
-                <button
-                  onClick={toggle}
-                  className="flex items-center gap-1.5 rounded-md border border-gold/30 px-3 py-3 font-mont text-xs uppercase tracking-wider text-gold"
-                >
-                  <Languages strokeWidth={1.5} className="h-4 w-4" />
-                  {lang === 'en' ? 'हिंदी' : 'ENGLISH'}
-                </button>
                 <Button asChild variant="gold" className="flex-1 h-12">
                   <Link to="/contact">{t.book}</Link>
                 </Button>

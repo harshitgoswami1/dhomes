@@ -5,7 +5,6 @@ import { ArrowRight, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { GoldParticles } from '@/components/GoldParticles';
 import { TrustBar } from '@/components/TrustBar';
-import { useLanguage } from '@/lib/language';
 import { copy } from '@/data/content';
 import { IMAGES } from '@/lib/images';
 
@@ -16,8 +15,7 @@ export const HeroSection = () => {
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
   const fade = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
-  const { lang } = useLanguage();
-  const t = copy[lang].hero;
+  const t = copy.en.hero;
 
   return (
     <section ref={ref} className="relative flex min-h-screen items-center overflow-hidden isolate">
